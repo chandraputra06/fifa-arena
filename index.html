@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id" data-tema="gelap">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard UAS Pemodelan dan Simulasi: enam metode pada data FIFA Arena." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>FIFA ARENA</title>
+    <script>
+      // Terapkan Mode Cetak sebelum React dimuat, supaya tidak ada kedipan tema.
+      try {
+        var simpan = JSON.parse(localStorage.getItem('fifa-arena-ui') || '{}');
+        if (simpan.state && simpan.state.modeCetak) document.documentElement.dataset.tema = 'cetak';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

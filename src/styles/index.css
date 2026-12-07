@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+/* ---------- Token brand FIFA ARENA (KONTEKS §9) ---------- */
+@theme {
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  --color-lime: #b6f23d;      /* Electric Lime  5%  */
+  --color-pitch: #10251b;     /* Deep Pitch     25% */
+  --color-carbon: #101310;    /* Carbon Black   60% */
+  --color-graphite: #1c241f;  /* Graphite Green     */
+  --color-sage: #8c9a90;      /* Muted Sage         */
+  --color-offwhite: #f5f7f5;  /* Off White      10% */
+
+  --color-menang: #2ee58f;    /* WIN  */
+  --color-waspada: #f5b82e;   /* WARN */
+  --color-kalah: #f24e4e;     /* LOSS */
+  --color-sinkron: #38bdf8;   /* SYNC */
+
+  --ease-keluar: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Token semantik: berganti saat Mode Cetak ---------- */
+:root,
+[data-tema='gelap'] {
+  color-scheme: dark;
+  --latar: #101310;
+  --panel: #1c241f;
+  --teks: #f5f7f5;
+  --teks-redup: #8c9a90;
+  --garis: rgb(140 154 144 / 0.2);
+  --aksen-teks: #b6f23d;
+  --fokus: #b6f23d;
+  --isi-menang: #b6f23d;            /* isian meter "bagian yang menang" */
+  --jalur: rgb(140 154 144 / 0.18); /* jalur meter (sisa) */
+  --bola-menang: #2ee58f;           /* hasil MENANG (WIN), beda dari lime = pilihan ID3 */
+  --bola-tidak: #66756b;            /* hasil TIDAK (3,3:1 di atas Graphite) */
+  --bola-menang-teks: #10251b;
+  --bola-tidak-teks: #f5f7f5;
+  /* dua seri grafik (latih vs uji), divalidasi skrip dataviz di atas Graphite #1c241f */
+  --seri-uji: #338ced;
+  --seri-latih: #e76624;
+}
+
+/* Mode Cetak: latar Off White, teks Deep Pitch. Lime di atas putih kontrasnya rendah,
+   jadi teks aksen memakai hijau tua; lime tetap dipakai untuk isian (latar). */
+[data-tema='cetak'] {
+  color-scheme: light;
+  --latar: #f5f7f5;
+  --panel: #ffffff;
+  --teks: #10251b;
+  --teks-redup: #536258;
+  --garis: rgb(16 37 27 / 0.16);
+  --aksen-teks: #3d6a0c;
+  --fokus: #3d6a0c;
+  --isi-menang: #5a8a1a;            /* kontras 4,1:1 di atas putih */
+  --jalur: rgb(16 37 27 / 0.1);
+  --bola-menang: #13844f;           /* kontras ≥ 4,5:1 di atas putih */
+  --bola-tidak: #8a968f;            /* 3,2:1 di atas putih */
+  --bola-menang-teks: #ffffff;
+  --bola-tidak-teks: #10251b;
+  /* di atas putih: oranye 2,88:1 → wajib label langsung + tampilan tabel (keduanya ada) */
+  --seri-uji: #257de0;
+  --seri-latih: #f47230;
+}
+
+@theme inline {
+  --color-latar: var(--latar);
+  --color-panel: var(--panel);
+  --color-teks: var(--teks);
+  --color-redup: var(--teks-redup);
+  --color-garis: var(--garis);
+  --color-aksen: var(--aksen-teks);
+  --color-isi: var(--isi-menang);
+  --color-jalur: var(--jalur);
+  --color-bola-menang: var(--bola-menang);
+  --color-bola-tidak: var(--bola-tidak);
+  --color-bola-menang-teks: var(--bola-menang-teks);
+  --color-bola-tidak-teks: var(--bola-tidak-teks);
+  --color-seri-uji: var(--seri-uji);
+  --color-seri-latih: var(--seri-latih);
+}
+
+@custom-variant cetak (&:where([data-tema='cetak'], [data-tema='cetak'] *));
+
+@layer base {
+  html {
+    background: var(--latar);
+    color: var(--teks);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    transition: background-color 200ms, color 200ms;
+  }
+  :focus-visible {
+    outline: 2px solid var(--fokus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-pitch);
+  }
+}
+
+@layer utilities {
+  /* angka selalu JetBrains Mono dengan lebar digit seragam */
+  .angka {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'zero' 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* skeleton tidak berdenyut; ikon loader berputar tetap jalan sebagai penanda proses */
+  .animate-pulse {
+    animation: none;
+  }
+}
+
+/* Atribusi React Flow (wajib tampil untuk pengguna non-Pro), disesuaikan dengan token tema */
+.pohon-id3 .react-flow__attribution {
+  background: transparent;
+  font-size: 10px;
+  padding: 2px 6px;
+}
+.pohon-id3 .react-flow__attribution a {
+  color: var(--teks-redup);
+  text-decoration: none;
+}
+/* Latar kanvas mengikuti token tema kita, bukan skema warna sistem milik React Flow */
+.pohon-id3 .react-flow {
+  --xy-background-color: transparent;
+  --xy-attribution-background-color: transparent;
+}
